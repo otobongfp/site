@@ -126,7 +126,7 @@
 </head>
 
 <body>
-  <!-- Loading Overlay: retro CRT boot screen (shown once per session) -->
+  <!-- Loading Overlay (shown once per session) -->
   <noscript>
     <style>
       #loading-overlay {
@@ -134,40 +134,44 @@
       }
     </style>
   </noscript>
-  <div id="loading-overlay" role="dialog" aria-label="Intro screen">
-    <div class="crt">
-      <pre class="boot" id="bootLog" aria-live="polite"></pre>
+  <div id="loading-overlay">
+    <div class="terminal">
+      <div class="typewriter" id="typewriter"></div>
+      <div class="date" id="currentDate"></div>
       <button class="enter-button sound-button" id="enterButton">
-        [ ENTER ]
+        ENTER SITE
       </button>
-      <div class="skip-hint" id="skipHint">press any key to skip</div>
+    </div>
+    <div class="glitch">
+      <div class="glitch-line red"></div>
+      <div class="glitch-line yellow"></div>
+      <div class="glitch-line green"></div>
     </div>
   </div>
   <style>
     #loading-overlay {
       --phosphor: #33ff66;
-      --phosphor-dim: rgba(51, 255, 102, 0.55);
+      --glow: rgba(51, 255, 102, 0.55);
       position: fixed;
       inset: 0;
       z-index: 9999;
       display: flex;
-      align-items: center;
       justify-content: center;
-      background: radial-gradient(ellipse at center, #0b1a0f 0%, #020402 75%);
+      align-items: center;
+      background: radial-gradient(ellipse at center, #071309 0%, #000 75%);
       color: var(--phosphor);
       font-family: "IBM Plex Mono", ui-monospace, monospace;
-      transition: opacity 0.45s ease, filter 0.45s ease;
+      transition: opacity 0.5s ease;
       overflow: hidden;
       cursor: pointer;
     }
 
     #loading-overlay.hide {
       opacity: 0;
-      filter: brightness(2.5) blur(2px);
       pointer-events: none;
     }
 
-    /* Scanlines + vignette */
+    /* Fine scanlines + soft vignette */
     #loading-overlay::before,
     #loading-overlay::after {
       content: "";
@@ -178,87 +182,85 @@
 
     #loading-overlay::before {
       background: repeating-linear-gradient(to bottom,
-          rgba(0, 0, 0, 0) 0px,
-          rgba(0, 0, 0, 0) 2px,
-          rgba(0, 0, 0, 0.28) 3px);
+          transparent 0px,
+          transparent 2px,
+          rgba(0, 0, 0, 0.25) 3px);
       z-index: 2;
     }
 
     #loading-overlay::after {
       background: radial-gradient(ellipse at center,
-          rgba(0, 0, 0, 0) 55%,
-          rgba(0, 0, 0, 0.75) 100%);
+          transparent 55%,
+          rgba(0, 0, 0, 0.7) 100%);
       z-index: 3;
-      animation: crt-flicker 4s infinite steps(1);
     }
 
-    /* CRT power-on: a thin line that opens into the screen */
-    #loading-overlay .crt {
+    #loading-overlay .terminal {
       position: relative;
       z-index: 1;
-      width: min(640px, 92vw);
-      animation: crt-on 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-      text-shadow: 0 0 2px var(--phosphor), 0 0 8px var(--phosphor-dim);
+      text-align: center;
+      padding: 2rem;
+      text-shadow: 0 0 2px var(--phosphor), 0 0 10px var(--glow);
+      animation: crt-on 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
-    #loading-overlay .boot {
-      margin: 0;
-      min-height: 6.5em;
-      font: inherit;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      white-space: pre-wrap;
-      word-break: break-word;
+    #loading-overlay .typewriter {
+      min-height: 2em;
+      margin: 1rem 0;
+      font-size: 1.4rem;
+      white-space: pre;
     }
 
-    #loading-overlay .boot .dim {
-      opacity: 0.6;
-    }
-
-    #loading-overlay .boot .name {
-      font-size: 1.35em;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      color: #d8ffe2;
-      text-shadow: 0 0 6px rgba(51, 255, 102, 0.6);
-    }
-
-    #loading-overlay .cursor {
+    #loading-overlay .caret {
       display: inline-block;
-      width: 0.6em;
-      height: 1.05em;
-      margin-left: 2px;
+      width: 0.55em;
+      height: 1.1em;
+      margin-left: 3px;
       vertical-align: text-bottom;
       background: var(--phosphor);
-      box-shadow: 0 0 8px var(--phosphor-dim);
-      animation: cursor-blink 1s steps(1) infinite;
+      box-shadow: 0 0 8px var(--glow);
+      animation: blink 1s steps(1) infinite;
+    }
+
+    #loading-overlay .blink {
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink {
+      50% {
+        opacity: 0;
+      }
+    }
+
+    #loading-overlay .date {
+      margin: 1rem 0;
+      font-size: 0.9rem;
+      opacity: 0.75;
     }
 
     #loading-overlay .enter-button {
-      margin-top: 1.75rem;
-      padding: 0.45rem 1.5rem;
+      margin-top: 2rem;
+      padding: 0.5rem 2rem;
       background: transparent;
-      border: 1px solid var(--phosphor);
+      border: 2px solid var(--phosphor);
       color: var(--phosphor);
       font: inherit;
-      font-size: 0.95rem;
-      letter-spacing: 0.1em;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
       text-shadow: inherit;
-      box-shadow: 0 0 10px rgba(51, 255, 102, 0.25), inset 0 0 10px rgba(51, 255, 102, 0.15);
+      box-shadow: 0 0 12px rgba(51, 255, 102, 0.25), inset 0 0 12px rgba(51, 255, 102, 0.12);
       cursor: pointer;
       opacity: 0;
-      transform: translateY(4px);
-      transition: opacity 0.3s ease, transform 0.3s ease, background 0.15s, color 0.15s;
+      transition: opacity 0.3s ease, background 0.15s, color 0.15s;
     }
 
     #loading-overlay .enter-button.visible {
       opacity: 1;
-      transform: none;
     }
 
     #loading-overlay .enter-button:hover {
       background: var(--phosphor);
-      color: #021004;
+      color: #000;
       text-shadow: none;
     }
 
@@ -267,29 +269,60 @@
       outline-offset: 4px;
     }
 
-    #loading-overlay .skip-hint {
-      margin-top: 1rem;
-      font-size: 0.75rem;
-      opacity: 0.45;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      transition: opacity 0.3s;
+    /* RGB flash after the shrug */
+    #loading-overlay .glitch {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 4;
     }
 
-    #loading-overlay .skip-hint.gone {
+    #loading-overlay .glitch-line {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
       opacity: 0;
+    }
+
+    #loading-overlay .glitch-line.red {
+      top: 30%;
+      background: #ff0000;
+      box-shadow: 0 0 12px #ff0000;
+    }
+
+    #loading-overlay .glitch-line.yellow {
+      top: 50%;
+      background: #ffff00;
+      box-shadow: 0 0 12px #ffff00;
+    }
+
+    #loading-overlay .glitch-line.green {
+      top: 70%;
+      background: #00ff00;
+      box-shadow: 0 0 12px #00ff00;
+    }
+
+    #loading-overlay .glitch.active .glitch-line {
+      animation: flash 0.12s linear;
+    }
+
+    @keyframes flash {
+      50% {
+        opacity: 1;
+      }
     }
 
     @keyframes crt-on {
       0% {
-        transform: scale(1, 0.004);
+        transform: scale(1, 0.005);
         filter: brightness(4);
         opacity: 0.2;
       }
 
       60% {
-        transform: scale(1, 1.02);
-        filter: brightness(1.6);
+        transform: scale(1, 1.03);
+        filter: brightness(1.5);
         opacity: 1;
       }
 
@@ -299,46 +332,23 @@
       }
     }
 
-    @keyframes crt-flicker {
-      0% {
-        opacity: 1;
-      }
-
-      48% {
-        opacity: 0.94;
-      }
-
-      50% {
-        opacity: 1;
-      }
-
-      92% {
-        opacity: 0.97;
-      }
-    }
-
-    @keyframes cursor-blink {
-      50% {
-        opacity: 0;
-      }
-    }
-
     @media (max-width: 600px) {
-      #loading-overlay .boot {
-        font-size: 0.8rem;
+      #loading-overlay .terminal {
+        padding: 1rem;
+      }
+
+      #loading-overlay .typewriter {
+        font-size: 1.15rem;
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
 
-      #loading-overlay .crt,
-      #loading-overlay::after,
-      #loading-overlay .cursor {
+      #loading-overlay .terminal,
+      #loading-overlay .caret,
+      #loading-overlay .blink,
+      #loading-overlay .glitch.active .glitch-line {
         animation: none;
-      }
-
-      #loading-overlay.hide {
-        filter: none;
       }
     }
   </style>
@@ -349,65 +359,71 @@
       THEME_MODE: "themeMode",
     };
 
-    (function bootScreen() {
+    (function intro() {
       const overlay = document.getElementById("loading-overlay");
       if (sessionStorage.getItem(SESSION_KEYS.LOADING_SEEN)) {
         overlay.classList.add("hide");
         return;
       }
 
-      const log = document.getElementById("bootLog");
+      const typewriter = document.getElementById("typewriter");
       const enterBtn = document.getElementById("enterButton");
-      const hint = document.getElementById("skipHint");
+      const glitch = overlay.querySelector(".glitch");
       const reduceMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
 
-      const today = new Date().toLocaleDateString("en-US", {
-        weekday: "short",
-        year: "numeric",
-        month: "short",
-        day: "numeric",
-      });
+      document.getElementById("currentDate").textContent =
+        new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        });
 
-      // [html, delay before the line in ms, typed?]
-      const lines = [
-        [`<span class="dim">OTEE-OS v${new Date().getFullYear()} · ${today}</span>`, 150],
-        ["", 120],
-        ["&gt; whoami", 250, true],
-        ["<span class='name'>Otobong Peter</span>", 200],
-        ["Software &amp; Systems Craftsman · Products · Researcher", 120],
-      ];
+      const messages = ["Otobong Peter here.", "¯\\_(ツ)_/¯"];
+      const TYPE = 85;
+      const DELETE = 30;
+      const PAUSE = 900;
 
       let done = false;
-      let timers = [];
-      const later = (fn, ms) => timers.push(setTimeout(fn, ms));
+      let timer;
 
-      function render(html) {
-        log.innerHTML = html + '<span class="cursor"></span>';
+      function show(text) {
+        typewriter.textContent = text;
+        const caret = document.createElement("span");
+        caret.className = "caret";
+        typewriter.appendChild(caret);
       }
 
       function finish() {
         if (done) return;
         done = true;
-        timers.forEach(clearTimeout);
-        render(lines.map((l) => l[0]).join("\n"));
+        clearTimeout(timer);
+        typewriter.innerHTML =
+          "SYSTEM INITIALIZING<span class='blink'>_</span>";
         enterBtn.classList.add("visible");
-        hint.classList.add("gone");
         enterBtn.focus({ preventScroll: true });
         // Enter automatically if the visitor just waits
-        setTimeout(() => {
-          if (!overlay.classList.contains("hide")) hideOverlay();
-        }, 4000);
+        timer = setTimeout(hideOverlay, 3500);
+      }
+
+      function flashThenFinish() {
+        glitch.classList.add("active");
+        timer = setTimeout(() => {
+          glitch.classList.remove("active");
+          timer = setTimeout(finish, 120);
+        }, 140);
       }
 
       function hideOverlay() {
+        clearTimeout(timer);
         overlay.classList.add("hide");
         sessionStorage.setItem(SESSION_KEYS.LOADING_SEEN, "true");
         document.removeEventListener("keydown", onKey);
       }
 
-      // First interaction finishes the boot; the next one enters the site.
+      // First key or click skips to the end, the next one enters the site.
       function advance() {
         if (done) hideOverlay();
         else finish();
@@ -420,8 +436,7 @@
       }
 
       overlay.addEventListener("click", (e) => {
-        if (e.target === enterBtn) return;
-        advance();
+        if (e.target !== enterBtn) advance();
       });
       enterBtn.addEventListener("click", (e) => {
         e.stopPropagation();
@@ -434,27 +449,28 @@
         return;
       }
 
-      // Boot sequence
-      let shown = [];
-      let t = 550; // wait for the power-on animation
-      lines.forEach(([html, delay, typed]) => {
-        t += delay;
-        if (typed) {
-          const text = html.replace(/&gt;/g, ">");
-          for (let i = 1; i <= text.length; i++) {
-            const partial = text.slice(0, i).replace(/>/g, "&gt;");
-            later(() => render(shown.concat(partial).join("\n")), t);
-            t += 70;
-          }
-          later(() => shown.push(html), t);
+      // Type each message, pause, delete it, then the next one.
+      let m = 0;
+      let i = 0;
+      let deleting = false;
+      function step() {
+        const msg = messages[m];
+        i += deleting ? -1 : 1;
+        show(msg.slice(0, i));
+        if (!deleting && i === msg.length) {
+          deleting = true;
+          timer = setTimeout(step, PAUSE);
+        } else if (deleting && i === 0) {
+          deleting = false;
+          m++;
+          if (m === messages.length) flashThenFinish();
+          else timer = setTimeout(step, 250);
         } else {
-          later(() => {
-            shown.push(html);
-            render(shown.join("\n"));
-          }, t);
+          timer = setTimeout(step, deleting ? DELETE : TYPE);
         }
-      });
-      later(finish, t + 250);
+      }
+      show("");
+      timer = setTimeout(step, 600);
     })();
   </script>
 
