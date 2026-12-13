@@ -1,7 +1,7 @@
-# Otobong Peter - Software Engineer & Researcher
+# Otobong Peter - Software, Systems & Product Engineer · Researcher
 
 ## Professional Summary
-Otobong Peter is a software engineer, AI systems expert and researcher. His work focuses on intelligent systems, human-centered design, products and systems engineering, with emphasis on how IT infrastructure can be designed to power adaptive, context-aware applications. He is passionate about building software that bridges gaps in infrastructure and accessibility for businesses and consumers, especially across the Global South.
+Otobong Peter is a software, systems and product engineer, AI systems expert and researcher. His work focuses on intelligent systems, human-centered design, products and systems engineering, with emphasis on how IT infrastructure can be designed to power adaptive, context-aware applications. He is passionate about building software that bridges gaps in infrastructure and accessibility for businesses and consumers, especially across the Global South.
 
 ## Experience
 - Senior Fullstack Software Engineer, Esca Finance (Aug 2026 – Present): cross-border payments, FX, stablecoin on/off-ramps
@@ -12,7 +12,7 @@ Otobong Peter is a software engineer, AI systems expert and researcher. His work
 - Embedded Software Engineer (Intern), Atopet Automations (Apr 2019 – Dec 2019)
 
 ## Core Expertise Areas
-- Products: Product strategy, user research, agile methodologies, roadmap planning, stakeholder management
+- Product Engineering: Taking products from idea to production (Kulawise, Code Graph View, Dimi, Mind Shield); product strategy, user research, agile methodologies, roadmap planning, stakeholder management
 - Distributed Systems: Building scalable, resilient systems architecture
 - Human-Centered Design: Creating user-focused software solutions
 - Intelligent Software Systems: AI-powered applications and adaptive interfaces
