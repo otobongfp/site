@@ -203,16 +203,12 @@
 
     #loading-overlay .boot {
       margin: 0;
-      min-height: 11.5em;
+      min-height: 6.5em;
       font: inherit;
       font-size: 0.95rem;
       line-height: 1.6;
       white-space: pre-wrap;
       word-break: break-word;
-    }
-
-    #loading-overlay .boot .ok {
-      color: #b6ffc9;
     }
 
     #loading-overlay .boot .dim {
@@ -377,10 +373,6 @@
       // [html, delay before the line in ms, typed?]
       const lines = [
         [`<span class="dim">OTEE-OS v${new Date().getFullYear()} · ${today}</span>`, 150],
-        ["memory check ........... <span class='ok'>OK</span>", 260],
-        ["mounting /systems ...... <span class='ok'>OK</span>", 160],
-        ["mounting /products ..... <span class='ok'>OK</span>", 160],
-        ["mounting /research ..... <span class='ok'>OK</span>", 160],
         ["", 120],
         ["&gt; whoami", 250, true],
         ["<span class='name'>Otobong Peter</span>", 200],
